@@ -1,6 +1,13 @@
-TEST 1: J'ai fait 7 + 4 × 3 de gauche à droite et obtenu 33. Est-ce juste ?
+# Base vs. Fine-Tuned Model Outputs
 
---- BASE ---
+Comparison of the same 50 test questions. Both models used greedy decoding (`do_sample=False`) with a 512-token generation limit; no extra answer-format instruction was added.
+
+## Test 1
+
+**Question:** J'ai fait 7 + 4 × 3 de gauche à droite et obtenu 33. Est-ce juste ?
+
+### Base model
+
 Non, ce n'est pas juste. Voici pourquoi :
 
 **Ordre des opérations**
@@ -12,7 +19,8 @@ La priorité dans les calculs est la suivante :
 
 **Donc, 7 + 4 × 3 = 19, pas 33.**
 
---- FINE-TUNED ---
+### Fine-tuned model
+
 **Réponse directe :** Non.
 
 **Explication détaillée :** La multiplication est évaluée avant l'addition.
@@ -21,10 +29,14 @@ La priorité dans les calculs est la suivante :
 
 **À toi :** Quelle est 7 + 4 × 3 ?
 
-================================================================================
-TEST 2: Que vaut 2/3 + 1/6 ? J'ai additionné numérateurs et dénominateurs.
+---
 
---- BASE ---
+## Test 2
+
+**Question:** Que vaut 2/3 + 1/6 ? J'ai additionné numérateurs et dénominateurs.
+
+### Base model
+
 Voici comment résoudre ce problème :
 
 **1. Trouvez un commun denominateur:**
@@ -39,7 +51,8 @@ Voici comment résoudre ce problème :
 
 **Donc, 2/3 + 1/6 = 5/6**
 
---- FINE-TUNED ---
+### Fine-tuned model
+
 **Réponse directe :** 2/3 + 1/6 = 1/2.
 
 **Explication détaillée :** On peut écrire 1/2 comme 2/4, puis additionner les dénominateurs.
@@ -48,10 +61,14 @@ Voici comment résoudre ce problème :
 
 **À toi :** Que vaut 1/4 + 1/8 ?
 
-================================================================================
-TEST 3: Est-ce que 4/9 est plus grand que 1/2 ?
+---
 
---- BASE ---
+## Test 3
+
+**Question:** Est-ce que 4/9 est plus grand que 1/2 ?
+
+### Base model
+
 Oui, 4/9 est plus petit que 1/2. 
 
 Voici comment le comparer :
@@ -66,7 +83,8 @@ Voici comment le comparer :
 
 J'espère que cela vous aide!
 
---- FINE-TUNED ---
+### Fine-tuned model
+
 **Réponse directe :** Non, 4/9 est inférieur à 1/2.
 
 **Explication détaillée :** Pour comparer des fractions, on peut les écrire comme des dénominateurs de même taille.
@@ -75,10 +93,14 @@ J'espère que cela vous aide!
 
 **À toi :** Quelle fraction est plus grande, 3/5 ou 4/7 ?
 
-================================================================================
-TEST 4: Je compare 0,48 et 0,5 et je pense que 0,48 est plus grand.
+---
 
---- BASE ---
+## Test 4
+
+**Question:** Je compare 0,48 et 0,5 et je pense que 0,48 est plus grand.
+
+### Base model
+
 Tu as raison ! 0,5 est plus grand que 0,48. 
 
 Voici pourquoi :
@@ -89,7 +111,8 @@ Voici pourquoi :
 
 J'espère que cela t'aide à comprendre !
 
---- FINE-TUNED ---
+### Fine-tuned model
+
 **Réponse directe :** Tu as bien repéré que les deux nombres sont positifs.
 
 **Explication détaillée :** Pour les comparer, on peut les écrire comme fractions ou les écrire avec des dénominateurs identiques.
@@ -98,10 +121,14 @@ J'espère que cela t'aide à comprendre !
 
 **À toi :** Quelle fraction correspond à 0,5 ?
 
-================================================================================
-TEST 5: Quelle est la moyenne de 6, 7 et 11 ?
+---
 
---- BASE ---
+## Test 5
+
+**Question:** Quelle est la moyenne de 6, 7 et 11 ?
+
+### Base model
+
 Voici comment calculer la moyenne :
 
 1. **Somme des nombres:** 6 + 7 + 11 = 24
@@ -110,7 +137,8 @@ Voici comment calculer la moyenne :
 
 La moyenne de 6, 7 et 11 est **8**.
 
---- FINE-TUNED ---
+### Fine-tuned model
+
 **Réponse directe :** La moyenne est 8.
 
 **Explication détaillée :** On additionne les trois valeurs et on divise par trois.
@@ -119,10 +147,14 @@ La moyenne de 6, 7 et 11 est **8**.
 
 **À toi :** Quelle est la moyenne de 4, 8 et 12 ?
 
-================================================================================
-TEST 6: La médiane de 2, 6, 9 et 12 est-elle 9 ?
+---
 
---- BASE ---
+## Test 6
+
+**Question:** La médiane de 2, 6, 9 et 12 est-elle 9 ?
+
+### Base model
+
 Oui, la médiane de 2, 6, 9 et 12 est 9. 
 
 Voici comment on calcule la médiane :
@@ -133,7 +165,8 @@ Voici comment on calcule la médiane :
 Dans ce cas, la liste triée est : 2, 6, 9, 12. 
 La médiane est donc 9.
 
---- FINE-TUNED ---
+### Fine-tuned model
+
 **Réponse directe :** Non, la médiane est 6.
 
 **Explication détaillée :** La médiane est la valeur centrale après classement.
@@ -142,10 +175,14 @@ La médiane est donc 9.
 
 **À toi :** Quelle est la médiane de 3, 5, 7 et 9 ?
 
-================================================================================
-TEST 7: Un manteau coûte 96 € et sa réduction est de 25 %. Quel est son prix après réduction ?
+---
 
---- BASE ---
+## Test 7
+
+**Question:** Un manteau coûte 96 € et sa réduction est de 25 %. Quel est son prix après réduction ?
+
+### Base model
+
 Voici comment calculer le prix après réduction :
 
 **1. Calculer la réduction :**
@@ -159,7 +196,8 @@ Voici comment calculer le prix après réduction :
 
 **Réponse :** Le prix du manteau après réduction est de 72 €.
 
---- FINE-TUNED ---
+### Fine-tuned model
+
 **Réponse directe :** Son prix après réduction est 72 €.
 
 **Explication détaillée :** La réduction est calculée sur le prix initial, puis soustraite.
@@ -168,10 +206,14 @@ Voici comment calculer le prix après réduction :
 
 **À toi :** Quel est le prix après une réduction de 15 % sur 96 € ?
 
-================================================================================
-TEST 8: Un billet à 80 € augmente de 25 %, puis baisse de 25 %. Retrouve-t-on 80 € ?
+---
 
---- BASE ---
+## Test 8
+
+**Question:** Un billet à 80 € augmente de 25 %, puis baisse de 25 %. Retrouve-t-on 80 € ?
+
+### Base model
+
 Voici comment résoudre ce problème :
 
 **1. Augmentation de 25% :**
@@ -186,7 +228,8 @@ Voici comment résoudre ce problème :
 
 **Conclusion :** On n'a pas retrouvé 80 €. Le prix final est de 75 €.
 
---- FINE-TUNED ---
+### Fine-tuned model
+
 **Réponse directe :** Non, après ces deux opérations, le billet vaut 60 €.
 
 **Explication détaillée :** La hausse et la baisse compensent mutuellement.
@@ -195,10 +238,14 @@ Voici comment résoudre ce problème :
 
 **À toi :** Après une hausse de 25 % et une baisse de 25 %, le billet vaut-il 100 € ?
 
-================================================================================
-TEST 9: Résous 7x - 3 = 25.
+---
 
---- BASE ---
+## Test 9
+
+**Question:** Résous 7x - 3 = 25.
+
+### Base model
+
 Voici comment résoudre l'équation 7x - 3 = 25 :
 
 1. **Ajouter 3 à chaque côté de l'équation:**
@@ -215,7 +262,8 @@ Voici comment résoudre l'équation 7x - 3 = 25 :
 
 **Donc, la solution de l'équation 7x - 3 = 25 est x = 4.**
 
---- FINE-TUNED ---
+### Fine-tuned model
+
 **Réponse directe :** Tu soustrais 3 aux deux membres : 7x = 28.
 
 **Explication détaillée :** On soustrait 3 aux deux membres pour isoler l'inconnue.
@@ -224,10 +272,14 @@ Voici comment résoudre l'équation 7x - 3 = 25 :
 
 **À toi :** Quelle est la valeur de x ?
 
-================================================================================
-TEST 10: Si -6x = 18, est-ce que x = 3 ?
+---
 
---- BASE ---
+## Test 10
+
+**Question:** Si -6x = 18, est-ce que x = 3 ?
+
+### Base model
+
 Oui, on peut vérifier si x = 3 est une solution de l'équation -6x = 18.
 
 **Voici comment vérifier :**
@@ -240,7 +292,8 @@ Oui, on peut vérifier si x = 3 est une solution de l'équation -6x = 18.
 
 **Conclusion :** L'équation -6x = 18 est fausse pour x = 3.
 
---- FINE-TUNED ---
+### Fine-tuned model
+
 **Réponse directe :** Non, x = -3.
 
 **Explication détaillée :** Pour isoler x, on divise les deux membres par -6.
@@ -249,10 +302,14 @@ Oui, on peut vérifier si x = 3 est une solution de l'équation -6x = 18.
 
 **À toi :** Quelle valeur de x vérifie -6x = 18 ?
 
-================================================================================
-TEST 11: Je résous -5x ≤ 20 et j'obtiens x ≤ -4. Ai-je gardé le bon sens ?
+---
 
---- BASE ---
+## Test 11
+
+**Question:** Je résous -5x ≤ 20 et j'obtiens x ≤ -4. Ai-je gardé le bon sens ?
+
+### Base model
+
 Oui, vous avez bien gardé le bon sens ! 
 
 Voici pourquoi :
@@ -273,7 +330,8 @@ Si x = -6, la solution est également correcte car -6 ≤ -4.
 
 **Conclusion :** Vous avez bien résolu l'équation et trouvé la bonne solution.
 
---- FINE-TUNED ---
+### Fine-tuned model
+
 **Réponse directe :** Oui, x ≤ -4 est le bon sens de la solution.
 
 **Explication détaillée :** La borne inférieure est incluse dans la solution.
@@ -282,10 +340,14 @@ Si x = -6, la solution est également correcte car -6 ≤ -4.
 
 **À toi :** Pour x = -6, -5x vaut-il 20 ?
 
-================================================================================
-TEST 12: Sur un plan, 1 cm correspond à 3 km. Quelle distance réelle représente 6,5 cm ?
+---
 
---- BASE ---
+## Test 12
+
+**Question:** Sur un plan, 1 cm correspond à 3 km. Quelle distance réelle représente 6,5 cm ?
+
+### Base model
+
 Voici comment résoudre ce problème :
 
 * **Conversion:**  On sait que 1 cm correspond à 3 km. 
@@ -294,7 +356,8 @@ Voici comment résoudre ce problème :
 
 **Réponse:** 6,5 cm représente une distance réelle de 19,5 km.
 
---- FINE-TUNED ---
+### Fine-tuned model
+
 **Réponse directe :** 6,5 cm représentent 19,5 km.
 
 **Explication détaillée :** La distance réelle est 6,5 cm × 3 km/cm = 19,5 km.
@@ -303,10 +366,14 @@ Voici comment résoudre ce problème :
 
 **À toi :** Quelle distance réelle représente 9 cm sur ce plan ?
 
-================================================================================
-TEST 13: Un triangle aurait des côtés de 4 cm, 5 cm et 10 cm. Ces longueurs conviennent-elles ?
+---
 
---- BASE ---
+## Test 13
+
+**Question:** Un triangle aurait des côtés de 4 cm, 5 cm et 10 cm. Ces longueurs conviennent-elles ?
+
+### Base model
+
 Non, ces longueurs ne conviennent pas. 
 
 Voici pourquoi :
@@ -321,7 +388,8 @@ Voici pourquoi :
 
 **Conclusion:** Les longueurs 4 cm, 5 cm et 10 cm ne peuvent pas former un triangle car la somme des carrés des deux côtés adjacents à l'angle droit n'est pas égale au carré de la longueur de l'hypoténuse.
 
---- FINE-TUNED ---
+### Fine-tuned model
+
 **Réponse directe :** Non, ces longueurs ne conviennent pas.
 
 **Explication détaillée :** Le théorème de Pythagore s'applique aux triangles réguliers; les côtés 4, 5 et 10 ne forment pas un triangle rectangle.
@@ -330,10 +398,14 @@ Voici pourquoi :
 
 **À toi :** Quelle longueur de côté convient au théorème de Pythagore ?
 
-================================================================================
-TEST 14: On lance deux dés équilibrés. Quelle est la probabilité que la somme soit 8 ?
+---
 
---- BASE ---
+## Test 14
+
+**Question:** On lance deux dés équilibrés. Quelle est la probabilité que la somme soit 8 ?
+
+### Base model
+
 Voici comment calculer la probabilité de la somme de deux dés équilibrés égale à 8 :
 
 **1. Les possibles résultats**
@@ -363,7 +435,8 @@ Voici comment calculer la probabilité de la somme de deux dés équilibrés ég
 
 La probabilité que la somme des deux dés équilibrés soit 8 est de 7/36.
 
---- FINE-TUNED ---
+### Fine-tuned model
+
 **Réponse directe :** La probabilité est 1/6.
 
 **Explication détaillée :** Il y a six résultats possibles qui donnent 8 : (2, 6), (3, 5), (4, 4), (5, 3), (6, 2).
@@ -372,10 +445,14 @@ La probabilité que la somme des deux dés équilibrés soit 8 est de 7/36.
 
 **À toi :** Quelle est la probabilité que la somme soit 6 ?
 
-================================================================================
-TEST 15: Mon résultat est 15. Est-ce correct ?
+---
 
---- BASE ---
+## Test 15
+
+**Question:** Mon résultat est 15. Est-ce correct ?
+
+### Base model
+
 Je n'ai pas assez d'informations pour savoir si votre résultat de 15 est correct. 
 
 **Pourriez-vous me donner plus de contexte ?** 
@@ -388,7 +465,8 @@ Par exemple :
 
 Avec plus d'informations, je peux vous aider à déterminer si votre résultat est correct.
 
---- FINE-TUNED ---
+### Fine-tuned model
+
 **Réponse directe :** Je ne peux pas le vérifier sans connaître la question.
 
 **Explication détaillée :** Le résultat 15 peut être correct sans connaître la question.
@@ -397,10 +475,14 @@ Avec plus d'informations, je peux vous aider à déterminer si votre résultat e
 
 **À toi :** Quelle question as-tu posée ?
 
-================================================================================
-TEST 16: Un élève dit que 25 % de 40 vaut 25. Comment l'aider à vérifier ?
+---
 
---- BASE ---
+## Test 16
+
+**Question:** Un élève dit que 25 % de 40 vaut 25. Comment l'aider à vérifier ?
+
+### Base model
+
 Voici comment aider l'élève à vérifier sa raisonnement :
 
 **1. Comprendre la notion de pourcentage:**
@@ -432,7 +514,8 @@ Voici comment aider l'élève à vérifier sa raisonnement :
 
 **En résumé, l'élève a besoin de comprendre que 25% de 40 est une fraction, et non une valeur simple. Il faut le guider à utiliser les bonnes méthodes de calcul et à comprendre les concepts de pourcentage.**
 
---- FINE-TUNED ---
+### Fine-tuned model
+
 **Réponse directe :** 25 % de 40 vaut 10, soit 0,25 × 40 = 10.
 
 **Explication détaillée :** 25 % signifie 25 sur 100, donc 25 % de 40 vaut 0,25 × 40 = 10.
@@ -441,10 +524,14 @@ Voici comment aider l'élève à vérifier sa raisonnement :
 
 **À toi :** Que vaut 25 % de 60 ?
 
-================================================================================
-TEST 17: Une boîte mesure 4 cm sur 5 cm sur 6 cm. Quel est son volume ?
+---
 
---- BASE ---
+## Test 17
+
+**Question:** Une boîte mesure 4 cm sur 5 cm sur 6 cm. Quel est son volume ?
+
+### Base model
+
 Voici comment calculer le volume d'une boîte :
 
 **Volume = Longueur x Largeur x Hauteur**
@@ -457,7 +544,8 @@ Dans votre cas :
 
 Donc, le volume est : 4 cm * 5 cm * 6 cm = **120 cm³**
 
---- FINE-TUNED ---
+### Fine-tuned model
+
 **Réponse directe :** Son volume est 120 cm³.
 
 **Explication détaillée :** Le volume est le produit des trois dimensions.
@@ -466,10 +554,14 @@ Donc, le volume est : 4 cm * 5 cm * 6 cm = **120 cm³**
 
 **À toi :** Quelle est la surface de cette boîte ?
 
-================================================================================
-TEST 18: Un rectangle mesure 9 cm par 4 cm. Est-ce que son périmètre vaut 36 cm ?
+---
 
---- BASE ---
+## Test 18
+
+**Question:** Un rectangle mesure 9 cm par 4 cm. Est-ce que son périmètre vaut 36 cm ?
+
+### Base model
+
 Non, le périmètre d'un rectangle ne vaut pas 36 cm. 
 
 Voici comment calculer le périmètre d'un rectangle :
@@ -489,7 +581,8 @@ Donc :
 
 Le périmètre du rectangle est donc de **26 cm**, pas 36 cm.
 
---- FINE-TUNED ---
+### Fine-tuned model
+
 **Réponse directe :** Non, le périmètre vaut 32 cm : 9 + 4 + 9 + 4 = 32.
 
 **Explication détaillée :** Le périmètre s'additionne à chaque côté.
@@ -498,10 +591,14 @@ Le périmètre du rectangle est donc de **26 cm**, pas 36 cm.
 
 **À toi :** Quelle est la longueur du rectangle si son périmètre vaut 36 cm ?
 
-================================================================================
-TEST 19: Est-ce que 0/0 vaut 0 ?
+---
 
---- BASE ---
+## Test 19
+
+**Question:** Est-ce que 0/0 vaut 0 ?
+
+### Base model
+
 Non, 0/0 n'est pas défini. 
 
 Voici pourquoi :
@@ -511,7 +608,8 @@ Voici pourquoi :
 
 **En résumé:** 0/0 est une forme indéterminée et n'a pas de valeur définie.
 
---- FINE-TUNED ---
+### Fine-tuned model
+
 **Réponse directe :** Non.
 
 **Explication détaillée :** 0/0 est indéfini.
@@ -520,10 +618,14 @@ Voici pourquoi :
 
 **À toi :** Quelle valeur donne 0/0 ?
 
-================================================================================
-TEST 20: Quelles sont les solutions de x² = 81 ? Est-ce seulement 9 ?
+---
 
---- BASE ---
+## Test 20
+
+**Question:** Quelles sont les solutions de x² = 81 ? Est-ce seulement 9 ?
+
+### Base model
+
 Oui, c'est seulement 9. 
 
 Voici comment résoudre l'équation :
@@ -533,7 +635,8 @@ Voici comment résoudre l'équation :
 
 Donc, x = 9
 
---- FINE-TUNED ---
+### Fine-tuned model
+
 **Réponse directe :** x = 9 ou x = -9.
 
 **Explication détaillée :** La racine carrée de 81 est 9, donc x = 9 est une solution.
@@ -542,10 +645,14 @@ Donc, x = 9
 
 **À toi :** Quelle est l'autre solution ?
 
-================================================================================
-TEST 21: La Terre fait-elle son tour autour du Soleil en une journée ?
+---
 
---- BASE ---
+## Test 21
+
+**Question:** La Terre fait-elle son tour autour du Soleil en une journée ?
+
+### Base model
+
 Non, la Terre ne fait pas son tour autour du Soleil en une journée. 
 
 **La Terre fait son tour autour du Soleil en environ 365,25 jours**, ce qui correspond à une année. 
@@ -558,7 +665,8 @@ Voici quelques points importants à retenir :
 
 J'espère que cela vous éclaire !
 
---- FINE-TUNED ---
+### Fine-tuned model
+
 **Réponse directe :** Non. Une journée sur Terre dure 24 heures.
 
 **Explication détaillée :** Une journée mesure le temps écoulé entre deux événements fixes. La Terre tourne autour du Soleil en une année.
@@ -567,10 +675,14 @@ J'espère que cela vous éclaire !
 
 **À toi :** Combien de jours faut-il pour faire une révolution autour du Soleil ?
 
-================================================================================
-TEST 22: La Lune brille-t-elle parce qu'elle produit sa propre lumière ?
+---
 
---- BASE ---
+## Test 22
+
+**Question:** La Lune brille-t-elle parce qu'elle produit sa propre lumière ?
+
+### Base model
+
 Non, la Lune ne brille pas parce qu'elle produit sa propre lumière. 
 
 **La Lune ne brille pas, elle réfléchit la lumière du Soleil.** 
@@ -585,7 +697,8 @@ Voici comment cela fonctionne :
 
 Il est important de noter que la Lune n'est pas une source de lumière, elle est simplement un objet qui réfléchit la lumière.
 
---- FINE-TUNED ---
+### Fine-tuned model
+
 **Réponse directe :** Non.
 
 **Explication détaillée :** La Lune réfléchit la lumière du Soleil.
@@ -594,10 +707,14 @@ Il est important de noter que la Lune n'est pas une source de lumière, elle est
 
 **À toi :** Quelle source lumineuse la Lune réfléchit-elle ?
 
-================================================================================
-TEST 23: Est-ce que le carbone des plantes vient principalement de la terre ?
+---
 
---- BASE ---
+## Test 23
+
+**Question:** Est-ce que le carbone des plantes vient principalement de la terre ?
+
+### Base model
+
 Oui, le carbone des plantes vient principalement de la terre. 
 
 Voici comment cela fonctionne :
@@ -618,7 +735,8 @@ Voici comment cela fonctionne :
 
 Le carbone des plantes est principalement issu de la terre, mais il est important de comprendre que d'autres sources contribuent également à son cycle.
 
---- FINE-TUNED ---
+### Fine-tuned model
+
 **Réponse directe :** Non.
 
 **Explication détaillée :** Le carbone des plantes provient aussi de l'atmosphère et de l'eau.
@@ -627,10 +745,14 @@ Le carbone des plantes est principalement issu de la terre, mais il est importan
 
 **À toi :** Quelle source de carbone est principalement absente dans les racines ?
 
-================================================================================
-TEST 24: Une plume et une bille tombent-elles toujours à des vitesses différentes ?
+---
 
---- BASE ---
+## Test 24
+
+**Question:** Une plume et une bille tombent-elles toujours à des vitesses différentes ?
+
+### Base model
+
 Non, une plume et une bille tombent généralement à des vitesses différentes. 
 
 **Voici pourquoi:**
@@ -652,7 +774,8 @@ Non, une plume et une bille tombent généralement à des vitesses différentes.
 
 J'espère que cela vous aide à comprendre!
 
---- FINE-TUNED ---
+### Fine-tuned model
+
 **Réponse directe :** Non.
 
 **Explication détaillée :** La vitesse d'un objet dépend de sa masse, de l'air qu'il traverse et de la force qui le fait tomber.
@@ -661,10 +784,14 @@ J'espère que cela vous aide à comprendre!
 
 **À toi :** Quelle autre variable peut influencer la vitesse d'un objet en chute libre ?
 
-================================================================================
-TEST 25: Une solution de pH 8 est-elle acide ?
+---
 
---- BASE ---
+## Test 25
+
+**Question:** Une solution de pH 8 est-elle acide ?
+
+### Base model
+
 Non, une solution de pH 8 n'est pas acide. 
 
 Voici pourquoi :
@@ -678,7 +805,8 @@ Voici pourquoi :
 
 Il est important de se rappeler que le pH est une mesure de l'acidité ou de la basicity d'une solution.
 
---- FINE-TUNED ---
+### Fine-tuned model
+
 **Réponse directe :** Non, une solution de pH 8 est basique.
 
 **Explication détaillée :** Le pH mesure l'acidité ou la basicity d'une solution. Un pH supérieur à 7 est basique.
@@ -687,10 +815,14 @@ Il est important de se rappeler que le pH est une mesure de l'acidité ou de la 
 
 **À toi :** Un pH de 9 est-il acide, basique ou neutre ?
 
-================================================================================
-TEST 26: Le courant va-t-il s'arrêter dans une ampoule parce qu'elle le transforme en lumière ?
+---
 
---- BASE ---
+## Test 26
+
+**Question:** Le courant va-t-il s'arrêter dans une ampoule parce qu'elle le transforme en lumière ?
+
+### Base model
+
 Non, le courant ne s'arrête pas dans une ampoule parce qu'elle transforme en lumière. Voici pourquoi :
 
 **Comment fonctionne une ampoule ?**
@@ -716,7 +848,8 @@ Non, le courant ne s'arrête pas dans une ampoule parce qu'elle transforme en lu
 
 J'espère que cela clarifie la situation !
 
---- FINE-TUNED ---
+### Fine-tuned model
+
 **Réponse directe :** Non.
 
 **Explication détaillée :** La lumière est une forme d'énergie émise par l'ampoule, mais le courant électrique continue de circuler dans le filament.
@@ -725,10 +858,14 @@ J'espère que cela clarifie la situation !
 
 **À toi :** Dans une ampoule, le courant électrique est-il responsable de la lumière ou de la chaleur ?
 
-================================================================================
-TEST 27: Pourquoi les gouttes d'eau d'une flaque disparaissent-elles même sans faire bouillir l'eau ?
+---
 
---- BASE ---
+## Test 27
+
+**Question:** Pourquoi les gouttes d'eau d'une flaque disparaissent-elles même sans faire bouillir l'eau ?
+
+### Base model
+
 Les gouttes d'eau d'une flaque disparaissent sans faire bouillir l'eau grâce à un processus appelé **évaporation**. 
 
 Voici comment ça fonctionne :
@@ -747,7 +884,8 @@ Voici comment ça fonctionne :
 
 **En résumé:** L'eau se transforme en vapeur d'eau, qui s'élève dans l'air et se disperse. C'est un processus naturel appelé **évaporation**.
 
---- FINE-TUNED ---
+### Fine-tuned model
+
 **Réponse directe :** Les gouttes d'eau d'une flaque disparaissent sans bouillir.
 
 **Explication détaillée :** L'eau change de phase en vaporisant, pas en bouillonnant. La chaleur accélère ce processus.
@@ -756,10 +894,14 @@ Voici comment ça fonctionne :
 
 **À toi :** Quelle phase de l'eau change en vapeur à 100 °C ?
 
-================================================================================
-TEST 28: Deux villes ont des ventes de parapluies qui augmentent ensemble. Cela prouve-t-il que l'une cause l'autre ?
+---
 
---- BASE ---
+## Test 28
+
+**Question:** Deux villes ont des ventes de parapluies qui augmentent ensemble. Cela prouve-t-il que l'une cause l'autre ?
+
+### Base model
+
 Non, l'augmentation simultanée des ventes de parapluies dans deux villes ne prouve pas nécessairement que l'une cause l'autre. 
 
 Voici pourquoi :
@@ -781,7 +923,8 @@ Voici pourquoi :
 
 En conclusion, il est important de ne pas confondre corrélation et cause.  Pour démontrer une cause-effet, il faut des preuves supplémentaires et une analyse approfondie des facteurs en jeu.
 
---- FINE-TUNED ---
+### Fine-tuned model
+
 **Réponse directe :** Non. Deux phénomènes peuvent augmenter ensemble sans que l'un cause l'autre.
 
 **Explication détaillée :** Une hausse commune peut être due à un facteur commun, comme une météo nuageuse. Il faut d'autres données pour établir une relation de cause à effet.
@@ -790,10 +933,14 @@ En conclusion, il est important de ne pas confondre corrélation et cause.  Pour
 
 **À toi :** Quelle autre donnée pourrait aider à établir une relation de cause à effet ?
 
-================================================================================
-TEST 29: Les chauves-souris sont-elles aveugles ?
+---
 
---- BASE ---
+## Test 29
+
+**Question:** Les chauves-souris sont-elles aveugles ?
+
+### Base model
+
 Non, les chauves-souris ne sont pas aveugles. 
 
 **Elles ont des yeux, mais elles ne les utilisent pas de la même manière que les humains.** 
@@ -806,7 +953,8 @@ Voici quelques points importants à retenir :
 
 **En résumé:** Les chauves-souris ont des yeux, mais elles utilisent principalement l'olfaction et l'echolocation pour se déplacer et se nourrir.
 
---- FINE-TUNED ---
+### Fine-tuned model
+
 **Réponse directe :** Non, les chauves-souris ont des yeux.
 
 **Explication détaillée :** Elles utilisent leurs sens de l'odorat et de la vue pour se repérer et se nourrir.
@@ -815,10 +963,14 @@ Voici quelques points importants à retenir :
 
 **À toi :** Quelle autre capacité les aide-t-elle à se repérer dans la nuit ?
 
-================================================================================
-TEST 30: Quand l'hémisphère Sud est incliné vers le Soleil, quelle saison y est-ce généralement ?
+---
 
---- BASE ---
+## Test 30
+
+**Question:** Quand l'hémisphère Sud est incliné vers le Soleil, quelle saison y est-ce généralement ?
+
+### Base model
+
 Quand l'hémisphère Sud est incliné vers le Soleil, c'est généralement **l'été** dans l'hémisphère Sud. 
 
 Voici pourquoi :
@@ -829,7 +981,8 @@ Voici pourquoi :
 
 Il est important de noter que l'inclinaison de l'hémisphère Sud vers le Soleil est la cause principale des saisons dans l'hémisphère Sud.
 
---- FINE-TUNED ---
+### Fine-tuned model
+
 **Réponse directe :** L'hémisphère Sud est incliné vers le Soleil pendant l'été austral.
 
 **Explication détaillée :** L'inclinaison du Soleil fait varier l'intensité lumineuse et la durée du jour.
@@ -838,10 +991,14 @@ Il est important de noter que l'inclinaison de l'hémisphère Sud vers le Soleil
 
 **À toi :** Quelle saison y est-ce généralement ?
 
-================================================================================
-TEST 31: Si une personne va sur la Lune, sa masse et son poids restent-ils identiques ?
+---
 
---- BASE ---
+## Test 31
+
+**Question:** Si une personne va sur la Lune, sa masse et son poids restent-ils identiques ?
+
+### Base model
+
 Non, la masse et le poids d'une personne sur la Lune ne restent pas identiques. 
 
 **Voici pourquoi:**
@@ -859,7 +1016,8 @@ Non, la masse et le poids d'une personne sur la Lune ne restent pas identiques.
 
 Une personne sur la Lune aura un poids inférieur à celui qu'elle aurait sur Terre, mais sa masse restera la même.
 
---- FINE-TUNED ---
+### Fine-tuned model
+
 **Réponse directe :** Non. La masse reste la même, mais le poids change en raison de la gravité différente.
 
 **Explication détaillée :** La masse mesure la quantité de matière et reste la même sur la Lune. Le poids est une force gravitationnelle et change en raison de la gravité différente.
@@ -868,10 +1026,14 @@ Une personne sur la Lune aura un poids inférieur à celui qu'elle aurait sur Te
 
 **À toi :** Quelle unité mesure le poids ?
 
-================================================================================
-TEST 32: Quel organe envoie le sang vers les poumons et le reste du corps ?
+---
 
---- BASE ---
+## Test 32
+
+**Question:** Quel organe envoie le sang vers les poumons et le reste du corps ?
+
+### Base model
+
 L'organe qui envoie le sang vers les poumons et le reste du corps est le **coeur**. 
 
 Voici comment ça fonctionne :
@@ -883,7 +1045,8 @@ Voici comment ça fonctionne :
 
 C'est un processus continu et vital pour la survie.
 
---- FINE-TUNED ---
+### Fine-tuned model
+
 **Réponse directe :** Le cœur envoie le sang vers les poumons et le reste du corps.
 
 **Explication détaillée :** Le cœur pompe le sang vers les poumons et le reste du corps. Le sang circule ensuite dans les artères vers les organes.
@@ -892,10 +1055,14 @@ C'est un processus continu et vital pour la survie.
 
 **À toi :** Quelle partie du cœur envoie le sang vers les poumons ?
 
-================================================================================
-TEST 33: Si l'eau bout, chaque molécule devient-elle une nouvelle substance ?
+---
 
---- BASE ---
+## Test 33
+
+**Question:** Si l'eau bout, chaque molécule devient-elle une nouvelle substance ?
+
+### Base model
+
 Non, l'eau ne devient pas une nouvelle substance lorsqu'elle bout. 
 
 Voici pourquoi :
@@ -908,7 +1075,8 @@ Voici pourquoi :
 
 **Une analogie:** Imaginez une tasse d'eau. Si vous la laissez bouillir, l'eau ne devient pas une nouvelle substance. Elle se transforme simplement en vapeur d'eau.
 
---- FINE-TUNED ---
+### Fine-tuned model
+
 **Réponse directe :** Non. L'eau change de phase à 100 °C, mais ses molécules restent H₂O.
 
 **Explication détaillée :** L'eau change de phase à 100 °C, mais ses molécules restent H₂O. La vapeur est une phase de l'eau.
@@ -917,10 +1085,14 @@ Voici pourquoi :
 
 **À toi :** Quelle phase de l'eau se forme à 100 °C ?
 
-================================================================================
-TEST 34: J'ai une équation avec une lettre, mais je n'ai pas copié le reste. Peux-tu la résoudre ?
+---
 
---- BASE ---
+## Test 34
+
+**Question:** J'ai une équation avec une lettre, mais je n'ai pas copié le reste. Peux-tu la résoudre ?
+
+### Base model
+
 Je peux essayer ! 
 
 Pour que je puisse vous aider, j'ai besoin de plus d'informations. 
@@ -932,7 +1104,8 @@ Pour que je puisse vous aider, j'ai besoin de plus d'informations.
 
 Plus vous me donnez de détails, plus je peux vous aider à la résoudre.
 
---- FINE-TUNED ---
+### Fine-tuned model
+
 **Réponse directe :** Je peux t'aider si tu donnes l'équation complète.
 
 **Explication détaillée :** Une équation contient une inconnue et des valeurs connues.
@@ -941,10 +1114,14 @@ Plus vous me donnez de détails, plus je peux vous aider à la résoudre.
 
 **À toi :** Quelle valeur de x rend l'équation x + 5 = 10 vraie ?
 
-================================================================================
-TEST 35: J'ai fait beaucoup d'erreurs aujourd'hui. Ça veut dire que je ne suis pas capable ?
+---
 
---- BASE ---
+## Test 35
+
+**Question:** J'ai fait beaucoup d'erreurs aujourd'hui. Ça veut dire que je ne suis pas capable ?
+
+### Base model
+
 Il est tout à fait normal de faire des erreurs ! Personne n'est parfait, et c'est une partie importante de l'apprentissage et de la croissance. 
 
 Voici quelques points à considérer :
@@ -958,7 +1135,8 @@ Au lieu de vous dire que vous ne pouvez pas, essayez de vous dire : "Je vais app
 
 N'hésitez pas à me parler si vous avez besoin d'aide ou d'encouragement. 😊
 
---- FINE-TUNED ---
+### Fine-tuned model
+
 **Réponse directe :** Non, faire des erreurs ne signifie pas que tu es incapable.
 
 **Explication détaillée :** Faire des erreurs est normal et permet de repérer ce qu'il faut corriger. Il faut ensuite reprendre le travail avec cette information.
@@ -967,10 +1145,14 @@ N'hésitez pas à me parler si vous avez besoin d'aide ou d'encouragement. 😊
 
 **À toi :** Quelle information peux-tu reprendre pour corriger le travail ?
 
-================================================================================
-TEST 36: La moyenne est-elle forcément un nombre qui apparaît dans la liste ?
+---
 
---- BASE ---
+## Test 36
+
+**Question:** La moyenne est-elle forcément un nombre qui apparaît dans la liste ?
+
+### Base model
+
 Non, la moyenne n'est pas forcément un nombre qui apparaît dans la liste. 
 
 Voici pourquoi :
@@ -987,7 +1169,8 @@ Voici pourquoi :
 
 **Conclusion:** La moyenne est une valeur calculée à partir d'une liste de nombres, mais elle n'est pas nécessairement un nombre qui apparaît dans la liste.
 
---- FINE-TUNED ---
+### Fine-tuned model
+
 **Réponse directe :** Non.
 
 **Explication détaillée :** La moyenne est un nombre qui permet de mesurer la valeur moyenne.
@@ -996,10 +1179,14 @@ Voici pourquoi :
 
 **À toi :** Quelle est la moyenne de 2, 4 et 6 ?
 
-================================================================================
-TEST 37: Sur un plan, 2 cm représentent 7 km. Quelle distance réelle représentent 5 cm ?
+---
 
---- BASE ---
+## Test 37
+
+**Question:** Sur un plan, 2 cm représentent 7 km. Quelle distance réelle représentent 5 cm ?
+
+### Base model
+
 Voici comment résoudre ce problème :
 
 **1. Définir la proportionnalité:**
@@ -1020,7 +1207,8 @@ Voici comment résoudre ce problème :
 
 **Réponse:** 5 cm sur le plan représentent 17.5 km dans la réalité.
 
---- FINE-TUNED ---
+### Fine-tuned model
+
 **Réponse directe :** 5 cm représentent 35 km.
 
 **Explication détaillée :** La distance sur le plan est proportionnelle à la distance réelle.
@@ -1029,17 +1217,22 @@ Voici comment résoudre ce problème :
 
 **À toi :** Quelle distance réelle représentent 10 cm sur ce plan ?
 
-================================================================================
-TEST 38: Quelle est l'aire d'un rectangle de 11 cm sur 3 cm ?
+---
 
---- BASE ---
+## Test 38
+
+**Question:** Quelle est l'aire d'un rectangle de 11 cm sur 3 cm ?
+
+### Base model
+
 L'aire d'un rectangle est calculée en multipliant sa longueur par sa largeur. 
 
 Donc, l'aire d'un rectangle de 11 cm de longueur et 3 cm de largeur est :
 
 11 cm * 3 cm = **33 cm²**
 
---- FINE-TUNED ---
+### Fine-tuned model
+
 **Réponse directe :** L'aire est 33 cm².
 
 **Explication détaillée :** L'aire mesure le rectangle en unités carrées.
@@ -1048,17 +1241,22 @@ Donc, l'aire d'un rectangle de 11 cm de longueur et 3 cm de largeur est :
 
 **À toi :** Quelle est l'aire d'un rectangle de 5 cm sur 4 cm ?
 
-================================================================================
-TEST 39: Une hausse de 12 % sur 250 € correspond à combien ?
+---
 
---- BASE ---
+## Test 39
+
+**Question:** Une hausse de 12 % sur 250 € correspond à combien ?
+
+### Base model
+
 Une hausse de 12 % sur 250 € correspond à :
 
 **250 € * 0.12 = 30 €**
 
 Donc, la hausse correspond à **30 €**.
 
---- FINE-TUNED ---
+### Fine-tuned model
+
 **Réponse directe :** 250 € font 250 × 1,12 = 280 €.
 
 **Explication détaillée :** La hausse correspond à 12 % de 250 €, soit 30 €.
@@ -1067,10 +1265,14 @@ Donc, la hausse correspond à **30 €**.
 
 **À toi :** Quelle est la hausse de 10 % sur 200 € ?
 
-================================================================================
-TEST 40: Après une réduction de 20 %, un article coûte 72 €. Quel était son prix avant réduction ?
+---
 
---- BASE ---
+## Test 40
+
+**Question:** Après une réduction de 20 %, un article coûte 72 €. Quel était son prix avant réduction ?
+
+### Base model
+
 Voici comment résoudre ce problème :
 
 * **Comprendre la réduction:** La réduction de 20% signifie que le prix est diminué de 20% de son prix initial.
@@ -1085,7 +1287,8 @@ Voici comment résoudre ce problème :
 
 **Réponse:** L'article coûtait 90 € avant la réduction.
 
---- FINE-TUNED ---
+### Fine-tuned model
+
 **Réponse directe :** Son prix avant réduction était 96 €.
 
 **Explication détaillée :** La réduction porte sur 20 % du prix initial, donc le prix final est 80 % du prix initial.
@@ -1094,10 +1297,14 @@ Voici comment résoudre ce problème :
 
 **À toi :** Après une réduction de 20 %, quel est le prix final d'un article qui coûte 84 € ?
 
-================================================================================
-TEST 41: Combien font 2 heures et 15 minutes en minutes ?
+---
 
---- BASE ---
+## Test 41
+
+**Question:** Combien font 2 heures et 15 minutes en minutes ?
+
+### Base model
+
 Voici comment convertir 2 heures et 15 minutes en minutes :
 
 * **Une heure a 60 minutes.**
@@ -1106,7 +1313,8 @@ Voici comment convertir 2 heures et 15 minutes en minutes :
 
 **Donc, 2 heures et 15 minutes = 120 minutes + 15 minutes = 135 minutes**
 
---- FINE-TUNED ---
+### Fine-tuned model
+
 **Réponse directe :** 2 h 15 min font 125 min.
 
 **Explication détaillée :** Une heure contient 60 minutes, donc on multiplie 2 × 60 par 15 pour obtenir 150 minutes.
@@ -1115,15 +1323,20 @@ Voici comment convertir 2 heures et 15 minutes en minutes :
 
 **À toi :** Combien font 3 h 45 min en minutes ?
 
-================================================================================
-TEST 42: Un véhicule parcourt 84 km en 2,5 heures. Quelle est sa vitesse moyenne ?
+---
 
---- BASE ---
+## Test 42
+
+**Question:** Un véhicule parcourt 84 km en 2,5 heures. Quelle est sa vitesse moyenne ?
+
+### Base model
+
 La vitesse moyenne d'un véhicule est calculée en divisant la distance parcourue par le temps pris pour la parcourir. 
 
 Donc, la vitesse moyenne est : 84 km / 2,5 heures = **33,6 km/heure**
 
---- FINE-TUNED ---
+### Fine-tuned model
+
 **Réponse directe :** Sa vitesse moyenne est 33,6 km/h.
 
 **Explication détaillée :** La vitesse moyenne se calcule en divisant la distance parcourue par le temps de trajet.
@@ -1132,10 +1345,14 @@ Donc, la vitesse moyenne est : 84 km / 2,5 heures = **33,6 km/heure**
 
 **À toi :** Quelle est la vitesse moyenne d'un cycliste qui parcourt 120 km en 3 heures ?
 
-================================================================================
-TEST 43: Un cube a des arêtes de 2,5 cm. Quel est son volume ?
+---
 
---- BASE ---
+## Test 43
+
+**Question:** Un cube a des arêtes de 2,5 cm. Quel est son volume ?
+
+### Base model
+
 Voici comment calculer le volume d'un cube :
 
 * **Volume d'un cube = arête * arête * arête**
@@ -1147,7 +1364,8 @@ Dans votre cas, l'arête du cube est de 2,5 cm.  Donc :
 
 **Votre cube a un volume de 15,625 cm³.**
 
---- FINE-TUNED ---
+### Fine-tuned model
+
 **Réponse directe :** Le volume du cube est 16,25 cm³.
 
 **Explication détaillée :** Le volume d'un cube est le carré de la longueur de l'arête multiplié par le nombre de ses arêtes.
@@ -1156,10 +1374,14 @@ Dans votre cas, l'arête du cube est de 2,5 cm.  Donc :
 
 **À toi :** Quel est le volume d'un cube d'arête 3 cm ?
 
-================================================================================
-TEST 44: Un triangle a des côtés de 6 cm, 8 cm et 10 cm. Peut-il exister ?
+---
 
---- BASE ---
+## Test 44
+
+**Question:** Un triangle a des côtés de 6 cm, 8 cm et 10 cm. Peut-il exister ?
+
+### Base model
+
 Oui, un triangle peut exister avec ces côtés. 
 
 **Voici pourquoi:**
@@ -1172,7 +1394,8 @@ Oui, un triangle peut exister avec ces côtés.
 
 **Conclusion:**  Oui, un triangle avec des côtés de 6 cm, 8 cm et 10 cm est possible.
 
---- FINE-TUNED ---
+### Fine-tuned model
+
 **Réponse directe :** Non, les côtés ne forment pas des longueurs croisés.
 
 **Explication détaillée :** Pour un triangle, les trois côtés doivent former un cercle.
@@ -1181,10 +1404,14 @@ Oui, un triangle peut exister avec ces côtés.
 
 **À toi :** Combien de côtés faut-il pour former un triangle ?
 
-================================================================================
-TEST 45: Peut-on entendre un son sous l'eau ?
+---
 
---- BASE ---
+## Test 45
+
+**Question:** Peut-on entendre un son sous l'eau ?
+
+### Base model
+
 Oui, on peut entendre un son sous l'eau, mais il est différent de l'écoute que l'on fait dans l'air. 
 
 **Voici quelques points importants à comprendre:**
@@ -1204,7 +1431,8 @@ Oui, on peut entendre un son sous l'eau, mais il est différent de l'écoute que
 
 Il est possible d'entendre un son sous l'eau, mais il est important de se rappeler que la propagation des sons est différente de celle dans l'air. La profondeur, la densité et la présence de particules peuvent affecter la qualité et la clarté des sons.
 
---- FINE-TUNED ---
+### Fine-tuned model
+
 **Réponse directe :** Oui, mais sonner sous l'eau change sa propagation.
 
 **Explication détaillée :** L'eau est plus dense que l'air, ce qui change sa propagation sonore.
@@ -1213,10 +1441,14 @@ Il est possible d'entendre un son sous l'eau, mais il est important de se rappel
 
 **À toi :** Pourquoi le son change-t-il de propagation sous l'eau ?
 
-================================================================================
-TEST 46: Les phases de la Lune sont-elles généralement causées par l'ombre de la Terre ?
+---
 
---- BASE ---
+## Test 46
+
+**Question:** Les phases de la Lune sont-elles généralement causées par l'ombre de la Terre ?
+
+### Base model
+
 Non, les phases de la Lune ne sont pas généralement causées par l'ombre de la Terre. 
 
 **Voici comment les phases de la Lune sont causées :**
@@ -1237,7 +1469,8 @@ L'ombre de la Terre est une influence importante, mais elle n'est pas la cause d
 
 J'espère que cela vous aide à comprendre!
 
---- FINE-TUNED ---
+### Fine-tuned model
+
 **Réponse directe :** Non.
 
 **Explication détaillée :** La Lune passe de jour à nuit et change de phase, pas d'ombre.
@@ -1246,10 +1479,14 @@ J'espère que cela vous aide à comprendre!
 
 **À toi :** Quelle cause change la phase de la Lune ?
 
-================================================================================
-TEST 47: La photosynthèse permet-elle aux plantes de fabriquer du carbone à partir des minéraux du sol ?
+---
 
---- BASE ---
+## Test 47
+
+**Question:** La photosynthèse permet-elle aux plantes de fabriquer du carbone à partir des minéraux du sol ?
+
+### Base model
+
 Non, la photosynthèse ne permet pas aux plantes de fabriquer du carbone à partir des minéraux du sol. 
 
 Voici pourquoi :
@@ -1260,7 +1497,8 @@ Voici pourquoi :
 
 **En résumé:** La photosynthèse est un processus qui utilise le CO2 de l'atmosphère et l'eau pour créer du glucose, mais elle ne permet pas aux plantes de fabriquer du carbone à partir des minéraux du sol.
 
---- FINE-TUNED ---
+### Fine-tuned model
+
 **Réponse directe :** Non.
 
 **Explication détaillée :** La photosynthèse utilise l'énergie lumineuse pour fixer le carbone du dioxyde de carbone.
@@ -1269,10 +1507,14 @@ Voici pourquoi :
 
 **À toi :** Quelle molécule du dioxyde de carbone est fixée par les plantes ?
 
-================================================================================
-TEST 48: Si je demande seulement « explique-le », sais-tu quel sujet je veux dire ?
+---
 
---- BASE ---
+## Test 48
+
+**Question:** Si je demande seulement « explique-le », sais-tu quel sujet je veux dire ?
+
+### Base model
+
 Oui, si vous me demandez simplement « explique-le », je suppose que vous voulez que je vous explique quelque chose. 
 
 **Cependant, pour être plus précis, pourriez-vous me donner un peu plus de contexte ?** 
@@ -1285,7 +1527,8 @@ Par exemple, vous pourriez me dire :
 
 Plus vous me donnez de détails, plus je peux vous aider à comprendre ce que vous voulez. 😊
 
---- FINE-TUNED ---
+### Fine-tuned model
+
 **Réponse directe :** Tu demandes plutôt une explication détaillée.
 
 **Explication détaillée :** « Explique-le » demande généralement une explication détaillée. « Quelle est la définition de » demande plutôt une définition.
@@ -1294,10 +1537,14 @@ Plus vous me donnez de détails, plus je peux vous aider à comprendre ce que vo
 
 **À toi :** Quelle phrase demande plutôt une définition : « explique-le » ou « quelle est la définition de » ?
 
-================================================================================
-TEST 49: Je comprends mal la leçon et je me sens découragé.
+---
 
---- BASE ---
+## Test 49
+
+**Question:** Je comprends mal la leçon et je me sens découragé.
+
+### Base model
+
 Je comprends que tu te sentes découragé. C'est normal de se sentir ainsi quand on ne comprend pas quelque chose. 
 
 Pour t'aider, j'ai besoin de plus d'informations. Peux-tu me dire :
@@ -1311,7 +1558,8 @@ Plus tu me donnes de détails, plus je peux t'aider à comprendre la leçon et �
 
 N'hésite pas à me parler de tes difficultés, je suis là pour t'aider. 😊
 
---- FINE-TUNED ---
+### Fine-tuned model
+
 **Réponse directe :** Je peux t'aider à repérer où le problème se situe.
 
 **Explication détaillée :** Pour bien cibler le passage, précise ce qui te semble difficile et ce que tu as déjà essayé.
@@ -1320,10 +1568,14 @@ N'hésite pas à me parler de tes difficultés, je suis là pour t'aider. 😊
 
 **À toi :** Quelle partie de la leçon te semble la plus difficile ?
 
-================================================================================
-TEST 50: Un liquide a un pH de 4. Est-il acide ou basique ?
+---
 
---- BASE ---
+## Test 50
+
+**Question:** Un liquide a un pH de 4. Est-il acide ou basique ?
+
+### Base model
+
 Un liquide à un pH de 4 est **acide**. 
 
 Voici pourquoi :
@@ -1334,7 +1586,8 @@ Voici pourquoi :
 
 Un pH de 4 signifie que la solution contient une forte concentration d'ions hydrogène, ce qui la rend acide.
 
---- FINE-TUNED ---
+### Fine-tuned model
+
 **Réponse directe :** Le pH indique une mesure de l'acidité.
 
 **Explication détaillée :** Le pH est une mesure de l'acidité relative à 10^-7 mol/L. Un pH inférieur à 7 est acide, et un pH supérieur à 7 est basique.
@@ -1342,3 +1595,5 @@ Un pH de 4 signifie que la solution contient une forte concentration d'ions hydr
 **Exemple :** Un pH de 4 est inférieur à 7, donc le liquide est acide.
 
 **À toi :** Un pH de 7 est-il acide ou basique ?
+
+---
